@@ -1,0 +1,14 @@
+*.pyc
+__pycache__/
+.env
+.DS_Store
+*.swp
+*.swo
+*.log
+node_modules/
+dist/
+build/
+*.xcuserdata/
+*.xcworkspace/
+ios/ToolApp/ToolApp.xcodeproj/xcuserdata/
+ios/ToolApp/ToolApp.xcodeproj/project.xcworkspace/

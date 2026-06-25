@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iOS Tool App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>工具集</h1>
+            <div class="current-time" id="current-time"></div>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="calculator">计算器</button>
+            <button class="tab-btn" data-tab="weather">天气</button>
+            <button class="tab-btn" data-tab="todos">待办</button>
+            <button class="tab-btn" data-tab="quotes">名言</button>
+        </nav>
+
+        <main class="main-content">
+            <div id="calculator" class="tab-content active">
+                <div class="calculator">
+                    <div class="calc-display" id="calc-display">0</div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="appendToDisplay('7')">7</button>
+                        <button class="calc-btn" onclick="appendToDisplay('8')">8</button>
+                        <button class="calc-btn" onclick="appendToDisplay('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('/')">÷</button>
+                        <button class="calc-btn" onclick="appendToDisplay('4')">4</button>
+                        <button class="calc-btn" onclick="appendToDisplay('5')">5</button>
+                        <button class="calc-btn" onclick="appendToDisplay('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                        <button class="calc-btn" onclick="appendToDisplay('1')">1</button>
+                        <button class="calc-btn" onclick="appendToDisplay('2')">2</button>
+                        <button class="calc-btn" onclick="appendToDisplay('3')">3</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('-')">−</button>
+                        <button class="calc-btn" onclick="appendToDisplay('0')">0</button>
+                        <button class="calc-btn" onclick="appendToDisplay('.')">.</button>
+                        <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                        <button class="calc-btn equals" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="weather" class="tab-content">
+                <div class="weather-card">
+                    <div class="weather-input">
+                        <input type="text" id="city-input" placeholder="输入城市名（如Beijing）" />
+                        <button onclick="getWeather()">查询</button>
+                    </div>
+                    <div class="weather-result" id="weather-result"></div>
+                </div>
+            </div>
+
+            <div id="todos" class="tab-content">
+                <div class="todo-container">
+                    <div class="todo-input">
+                        <input type="text" id="todo-input" placeholder="添加新待办..." />
+                        <button onclick="addTodo()">添加</button>
+                    </div>
+                    <ul class="todo-list" id="todo-list"></ul>
+                </div>
+            </div>
+
+            <div id="quotes" class="tab-content">
+                <div class="quote-card">
+                    <div class="quote-content" id="quote-content"></div>
+                    <div class="quote-author" id="quote-author"></div>
+                    <button onclick="getQuote()" class="refresh-btn">换一句</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>iOS Tool App</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
